@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Mood Chart</title>
+<style>
+body { font-family: Arial, sans-serif; padding: 20px; }
+.bar { margin: 8px 0; height: 24px; color: white; text-align: center; }
+.Positive { background: green; }
+.Neutral { background: gray; }
+.Negative { background: red; }
+</style>
+</head>
+<body>
+<h2>Commit Mood Distribution</h2>
+<div id="chart"></div>
+
+
+<script>
+const data = __DATA__;
+
+
+const counts = { Positive: 0, Neutral: 0, Negative: 0 };
+data.forEach(d => counts[d.mood]++);
+
+
+const total = data.length;
+const chart = document.getElementById('chart');
+
+
+Object.keys(counts).forEach(key => {
+const percent = Math.round((counts[key] / total) * 100);
+const div = document.createElement('div');
+div.className = `bar ${key}`;
+div.style.width = percent + '%';
+div.innerText = `${key}: ${percent}%`;
+chart.appendChild(div);
+});
+</script>
+</body>
+</html>
